@@ -13,6 +13,7 @@ data:
 
 # Core ETF universe for analysis
 etfs:
+  # V2 — Broad asset-class ETFs
   equity_us:
     - SPY   # S&P 500
     - QQQ   # Nasdaq 100
@@ -40,6 +41,75 @@ etfs:
   alternatives:
     - BTAL  # Anti-Beta
     - DBMF  # Managed Futures
+
+# V3 — Sector & thematic ETF universe
+etfs_v3:
+  sectors:
+    - XLK   # Technology
+    - XLF   # Financials
+    - XLV   # Healthcare
+    - XLY   # Consumer Discretionary
+    - XLP   # Consumer Staples
+    - XLU   # Utilities
+    - XLE   # Energy
+    - XLI   # Industrials
+    - XLB   # Materials
+    - XLRE  # Real Estate
+    - XLC   # Communication Services
+  thematic:
+    - SMH   # Semiconductors
+    - XBI   # Biotech
+    - XOP   # Oil & Gas E&P
+    - IGV   # Software
+    - GDX   # Gold Miners
+    - XRT   # Retail
+    - XME   # Metals & Mining
+    - XHB   # Homebuilders
+    - KRE   # Regional Banks
+    - KIE   # Insurance
+    - IYZ   # Telecom
+    - KCE   # Capital Markets
+    - CIBR  # Cybersecurity
+    - IHI   # Medical Devices
+    - IAI   # Broker-Dealers
+    - AMLP  # MLPs / Energy Infra
+    - ICLN  # Clean Energy
+    - GUNR  # Global Natural Resources
+    - ITA   # Aerospace & Defence
+    - PHO   # Water
+    - JETS  # Airlines
+    - PAVE  # Infrastructure
+    - URA   # Uranium
+    - IYT   # Transportation
+    - UNG   # Natural Gas
+    - BITQ  # Crypto Equities
+    - MSOS  # Cannabis
+  broad:
+    - SPY   # S&P 500
+    - QQQ   # Nasdaq 100
+    - IWM   # Russell 2000
+    - IJH   # S&P MidCap 400
+    - EEM   # Emerging Markets
+    - EFA   # Developed Intl
+  country:
+    - FXI   # China Large Cap
+    - EWJ   # Japan
+    - ARGT  # Argentina
+    - EWZ   # Brazil
+    - KWEB  # China Tech
+  fixed_income_v3:
+    - TLT   # 20+ Year Treasury
+    - HYG   # High Yield
+    - MUB   # Municipal Bonds
+    - BKLN  # Senior Loans
+    - BIL   # 1-3 Month T-Bills
+    - TIP   # TIPS
+    - PFF   # Preferred Stock
+  commodities_v3:
+    - GLD   # Gold
+    - SLV   # Silver
+  volatility:
+    - VXX   # VIX Short-Term Futures
 
 # Macro indicators (FRED series IDs)
 macro_indicators:
@@ -92,7 +162,8 @@ cycle_analysis:
 
 # Backtesting & strategy settings
 strategy:
-  rebalance_frequency: "monthly"  # monthly | quarterly
+  version: "v2"                   # v2 (broad asset-class) | v3 (sector/thematic)
+  rebalance_frequency: "quarterly"  # monthly | quarterly
   transaction_cost_bps: 10
   benchmark: "SPY"
   risk_free_rate_series: "DGS3MO"
