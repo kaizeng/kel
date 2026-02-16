@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Data (keep structure, ignore large files)
+data/raw/*.csv
+data/raw/*.parquet
+data/raw/*.xlsx
+data/processed/*.csv
+data/processed/*.parquet
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/external/.gitkeep
+
+# Outputs
+outputs/figures/*.png
+outputs/figures/*.pdf
+outputs/figures/*.html
+outputs/reports/*.html
+outputs/reports/*.pdf
+!outputs/figures/.gitkeep
+!outputs/reports/.gitkeep
+
+# Secrets
+.env
+*.key
+
+# OS
+.DS_Store
+Thumbs.db
